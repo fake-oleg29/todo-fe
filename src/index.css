@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply m-0 bg-white font-sans text-black antialiased;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+      sans-serif;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+
+  a {
+    @apply transition-opacity duration-150;
+  }
+
+  a:hover {
+    @apply opacity-70;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply rounded border border-gray-300 bg-white px-3 py-2 text-sm text-black outline-none transition-opacity duration-150;
+  }
+
+  .input-field:focus {
+    @apply border-black;
+  }
+
+  .btn-primary {
+    @apply rounded border border-black bg-black px-4 py-2 text-sm text-white transition-opacity duration-150;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply opacity-80;
+  }
+
+  .btn-secondary {
+    @apply rounded border border-black bg-white px-4 py-2 text-sm text-black transition-opacity duration-150;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    @apply opacity-70;
+  }
+}
