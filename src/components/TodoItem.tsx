@@ -1,4 +1,4 @@
-import type { Todo } from '../types';
+import type { Todo } from "../types";
 
 interface TodoItemProps {
   todo: Todo;
@@ -10,7 +10,7 @@ export function TodoItem({ todo, onComplete, onDelete }: TodoItemProps) {
   return (
     <li
       className={`flex items-start gap-2 border-b border-gray-200 px-3 py-2 ${
-        todo.completed ? 'opacity-50' : ''
+        todo.completed ? "opacity-50" : ""
       }`}
     >
       <input
@@ -22,7 +22,7 @@ export function TodoItem({ todo, onComplete, onDelete }: TodoItemProps) {
       />
       <span
         className={`min-w-0 flex-1 text-sm text-black ${
-          todo.completed ? 'line-through' : ''
+          todo.completed ? "line-through" : ""
         }`}
       >
         {todo.text}
@@ -30,7 +30,7 @@ export function TodoItem({ todo, onComplete, onDelete }: TodoItemProps) {
       <button
         type="button"
         onClick={() => onDelete(todo)}
-        className="shrink-0 border-0 bg-transparent p-0 text-xs text-gray-800 underline"
+        className="shrink-0 border-0 bg-transparent p-0 text-xs text-red-500 underline"
         aria-label="Delete task"
       >
         ×

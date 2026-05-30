@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { deleteCategory, getErrorMessage, updateCategory } from '../api';
-import type { Category, Todo } from '../types';
-import { TodoItem } from './TodoItem';
+import { useState } from "react";
+import { deleteCategory, getErrorMessage, updateCategory } from "../api";
+import type { Category, Todo } from "../types";
+import { TodoItem } from "./TodoItem";
 
 interface CategoryColumnProps {
   category: Category;
@@ -115,14 +115,14 @@ export function CategoryColumn({
             </button>
           </div>
         )}
-        {error && (
-          <p className="mt-2 text-xs italic text-gray-800 underline">{error}</p>
-        )}
+        {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
       </header>
 
       <ul className="min-h-[120px] flex-1 list-none overflow-y-auto p-0">
         {todos.length === 0 ? (
-          <li className="px-3 py-6 text-center text-xs text-gray-500">No tasks</li>
+          <li className="px-3 py-6 text-center text-xs text-gray-500">
+            No tasks
+          </li>
         ) : (
           todos.map((todo) => (
             <TodoItem

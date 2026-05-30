@@ -86,7 +86,7 @@ export function TodosPage() {
         ) : categoriesError ? (
           <p className="py-12 text-center text-gray-800">{categoriesError}</p>
         ) : error ? (
-          <p className="py-12 text-center text-gray-800">{error}</p>
+          <p className="py-12 text-center text-red-500">{error}</p>
         ) : (
           <div className="flex h-full gap-3 overflow-x-auto pb-2">
             {categories.map((cat) => (

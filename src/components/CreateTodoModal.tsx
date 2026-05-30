@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { createTodo, getErrorMessage } from '../api';
-import type { Category, CreateTodoPayload, Todo } from '../types';
-import { Modal } from './Modal';
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { createTodo, getErrorMessage } from "../api";
+import type { Category, CreateTodoPayload, Todo } from "../types";
+import { Modal } from "./Modal";
 
 interface CreateTodoModalProps {
   open: boolean;
@@ -27,7 +27,7 @@ export function CreateTodoModal({
     formState: { errors, isSubmitting },
   } = useForm<CreateTodoPayload>({
     defaultValues: {
-      text: '',
+      text: "",
       categoryId: defaultCategoryId ?? categories[0]?.id ?? 0,
     },
   });
@@ -35,7 +35,7 @@ export function CreateTodoModal({
   useEffect(() => {
     if (open) {
       reset({
-        text: '',
+        text: "",
         categoryId: defaultCategoryId ?? categories[0]?.id ?? 0,
       });
       setSubmitError(null);
@@ -70,17 +70,15 @@ export function CreateTodoModal({
             type="text"
             autoFocus
             className="input-field w-full"
-            {...register('text', { required: 'Task text is required' })}
+            {...register("text", { required: "Task text is required" })}
           />
           {errors.text && (
-            <p className="mt-1 text-sm italic text-gray-800 underline">
-              {errors.text.message}
-            </p>
+            <p className="mt-1 text-sm text-red-500">{errors.text.message}</p>
           )}
         </div>
         {lockCategory && defaultCategoryId !== undefined ? (
           <p className="text-sm text-gray-600">
-            Category:{' '}
+            Category:{" "}
             <span className="text-black">
               {categories.find((c) => c.id === defaultCategoryId)?.name}
             </span>
@@ -88,14 +86,17 @@ export function CreateTodoModal({
         ) : (
           categories.length > 0 && (
             <div>
-              <label htmlFor="todo-category" className="mb-1 block text-sm text-black">
+              <label
+                htmlFor="todo-category"
+                className="mb-1 block text-sm text-black"
+              >
                 Category
               </label>
               <select
                 id="todo-category"
                 className="input-field w-full"
-                {...register('categoryId', {
-                  required: 'Category is required',
+                {...register("categoryId", {
+                  required: "Category is required",
                   valueAsNumber: true,
                 })}
               >
@@ -108,9 +109,7 @@ export function CreateTodoModal({
             </div>
           )
         )}
-        {submitError && (
-          <p className="text-sm italic text-gray-800 underline">{submitError}</p>
-        )}
+        {submitError && <p className="text-sm text-red-500">{submitError}</p>}
         <button
           type="submit"
           disabled={isSubmitting || categories.length === 0}
